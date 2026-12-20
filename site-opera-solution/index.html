@@ -1,0 +1,846 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>LynX® Connect par Opéra Solution — Appel malade, alarmes et localisation pour les établissements de soins</title>
+<meta name="description" content="Opéra Solution, intégrateur LynX® Connect en France : appel malade, gestion intelligente des alarmes, localisation temps réel, éclairage intelligent et anti-fugue. La sécurité du patient au service du soignant.">
+<meta property="og:title" content="LynX® Connect par Opéra Solution">
+<meta property="og:description" content="La sécurité du patient au service du soignant : chaque alarme au bon soignant, à la bonne seconde.">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="fr_FR">
+<meta name="theme-color" content="#102E52">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Raleway:wght@700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"LocalBusiness","name":"Opéra Solution","slogan":"La sécurité du patient au service du soignant","description":"Intégrateur LynX® Connect : appel malade, gestion des alarmes, localisation temps réel et éclairage intelligent pour les établissements de soins.","telephone":"+33805294294","address":{"@type":"PostalAddress","streetAddress":"32 rue Charles Nodier","postalCode":"25000","addressLocality":"Besançon","addressCountry":"FR"}}
+</script>
+</head>
+<body>
+<a class="skip" href="#main">Aller au contenu</a>
+<div class="scrollbar" aria-hidden="true"><i></i></div>
+
+<!-- Icônes -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <symbol id="i-bell" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 8a6 6 0 1 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"/></symbol>
+    <symbol id="i-route" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2v4M12 18v4M4.9 4.9l2.8 2.8M16.3 16.3l2.8 2.8M2 12h4M18 12h4M4.9 19.1l2.8-2.8M16.3 7.7l2.8-2.8"/><circle cx="12" cy="12" r="3"/></symbol>
+    <symbol id="i-pin" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 10c0 6-8 12-8 12S4 16 4 10a8 8 0 1 1 16 0z"/><circle cx="12" cy="10" r="3"/></symbol>
+    <symbol id="i-bulb" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18h6M10 22h4"/><path d="M15.1 14c.2-1 .7-1.7 1.4-2.5A5.9 5.9 0 0 0 18 8 6 6 0 0 0 6 8c0 1 .2 2.2 1.5 3.5.7.7 1.3 1.5 1.4 2.5"/></symbol>
+    <symbol id="i-shield" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="M9 12l2 2 4-4"/></symbol>
+    <symbol id="i-lock" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></symbol>
+    <symbol id="i-alert" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10.3 3.9 1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0z"/><path d="M12 9v4M12 17h.01"/></symbol>
+    <symbol id="i-factory" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 20h20V8l-6 4V8l-6 4V4H2z"/><path d="M6 16h1M11 16h1M16 16h1"/></symbol>
+    <symbol id="i-phone" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="2" width="12" height="20" rx="2.5"/><path d="M11 18h2"/></symbol>
+    <symbol id="i-server" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="7" rx="2"/><rect x="3" y="14" width="18" height="7" rx="2"/><path d="M7 6.5h.01M7 17.5h.01"/></symbol>
+    <symbol id="i-signal" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.6a10 10 0 0 1 14 0M8.5 16a5 5 0 0 1 7 0M2 8.8a15 15 0 0 1 20 0"/><path d="M12 20h.01"/></symbol>
+    <symbol id="i-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M8 12.5l2.5 2.5L16 9.5"/></symbol>
+    <symbol id="i-clock" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></symbol>
+    <symbol id="i-layers" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2 2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5"/></symbol>
+    <symbol id="i-users" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.9M16 3.1a4 4 0 0 1 0 7.8"/></symbol>
+    <symbol id="i-heart" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 14c1.5-1.5 3-3.2 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.8 0-3 .5-4.5 2-1.5-1.5-2.7-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4 3 5.5l7 7z"/></symbol>
+    <symbol id="i-plug" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22v-5M9 8V2M15 8V2M18 8v5a4 4 0 0 1-4 4h-4a4 4 0 0 1-4-4V8z"/></symbol>
+    <symbol id="i-tools" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.8-3.8a6 6 0 0 1-7.9 7.9l-6.9 6.9a2.1 2.1 0 0 1-3-3l6.9-6.9a6 6 0 0 1 7.9-7.9z"/></symbol>
+    <symbol id="i-map" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 3 3 6v15l6-3 6 3 6-3V3l-6 3-6-3zM9 3v15M15 6v15"/></symbol>
+    <symbol id="i-chat" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></symbol>
+    <symbol id="i-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></symbol>
+    <symbol id="i-down" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14M6 13l6 6 6-6"/></symbol>
+    <symbol id="i-mail" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-10 6L2 7"/></symbol>
+    <symbol id="i-tel" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.5 2.1L8 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2z"/></symbol>
+    <symbol id="i-building" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="2" width="16" height="20" rx="2"/><path d="M9 22v-4h6v4M8 6h.01M16 6h.01M12 6h.01M12 10h.01M12 14h.01M16 10h.01M16 14h.01M8 10h.01M8 14h.01"/></symbol>
+    <symbol id="i-cross" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 3h6v6h6v6h-6v6H9v-6H3V9h6z"/></symbol>
+    <symbol id="i-info" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4M12 8h.01"/></symbol>
+  </defs>
+</svg>
+
+<!-- ============ HEADER ============ -->
+<header class="header">
+  <div class="wrap">
+    <a class="brand" href="#top" aria-label="Opéra Solution, accueil">
+      <img class="brand__logo" src="assets/logo-opera.png" alt="Opéra Solution" width="150" height="47"
+        onerror="this.onerror=function(){var s=document.createElement('span');s.className='brand__name';s.textContent='Opéra Solution';this.replaceWith(s)};this.src='https://static.wixstatic.com/media/8a814d_73db14393b99418aada4a478ffbfd147~mv2.png'">
+      <span class="brand__sub">La sécurité du patient<br>au service du soignant</span>
+    </a>
+    <button class="burger" aria-label="Ouvrir le menu" aria-expanded="false" aria-controls="nav"><span></span></button>
+    <nav class="nav" id="nav" aria-label="Navigation principale">
+      <a href="#visite">Visite guidée</a>
+      <a href="#solution">Solution</a>
+      <a href="#benefices">Bénéfices</a>
+      <a href="#methode">Méthode</a>
+      <a href="#references">Références</a>
+      <a href="#faq">FAQ</a>
+      <a class="btn btn--primary btn--sm" href="#contact">Demander une démo</a>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+
+<!-- ============ HERO ============ -->
+<section class="hero" id="top">
+  <div class="wrap">
+    <div class="hero__txt">
+      <p class="eyebrow">Intégrateur LynX® Connect en France</p>
+      <p class="hero__slogan">La sécurité du patient au service du soignant.</p>
+      <h1>Chaque alarme au bon soignant, <em>à la bonne seconde.</em></h1>
+      <p class="lead">Appel malade, gestion des alarmes, localisation temps réel, éclairage intelligent, anti-fugue : LynX® Connect réunit tout dans une seule plateforme ouverte et redondante. Opéra Solution la conçoit, la déploie et la maintient dans votre établissement.</p>
+      <div class="hero__cta">
+        <a class="btn btn--primary" href="#contact">Demander une démonstration <svg><use href="#i-arrow"/></svg></a>
+        <a class="btn btn--ghost" href="#quiz">Tester mon besoin en 1 min</a>
+      </div>
+      <div class="badges">
+        <span class="badge"><svg><use href="#i-shield"/></svg>Dispositif médical MDR classe IIb*</span>
+        <span class="badge"><svg><use href="#i-check"/></svg>Éditeur certifié ISO 13485</span>
+        <span class="badge"><svg><use href="#i-pin"/></svg>Intégrateur local · Besançon</span>
+      </div>
+    </div>
+
+    <figure class="plan parallax" aria-label="Illustration : un appel malade est acheminé automatiquement vers une soignante">
+      <div class="plan__bar"><span><b>Unité 1</b> · vue en plan</span><span class="live">En direct</span></div>
+      <svg viewBox="0 0 560 420" role="img" aria-hidden="true">
+        <rect x="20" y="20" width="520" height="380" rx="14" fill="#F4F8FC" stroke="#CFE0F0" stroke-width="2"/>
+        <rect x="20" y="180" width="520" height="70" fill="#E6EEF7"/>
+        <g stroke="#CFE0F0" stroke-width="2">
+          <path d="M150 20V180M280 20V180M410 20V180M150 250V400M280 250V400M410 250V400"/>
+          <path d="M20 180H60M100 180H190M230 180H320M360 180H450M490 180H540M20 250H60M100 250H190M230 250H320M360 250H450M490 250H540" stroke-width="3"/>
+        </g>
+        <g fill="#fff" stroke="#D5E3F1">
+          <rect x="40" y="60" width="58" height="34" rx="6"/><rect x="170" y="60" width="58" height="34" rx="6"/>
+          <rect x="300" y="60" width="58" height="34" rx="6"/><rect x="430" y="60" width="58" height="34" rx="6"/>
+          <rect x="40" y="320" width="58" height="34" rx="6"/><rect x="170" y="320" width="58" height="34" rx="6"/><rect x="300" y="320" width="58" height="34" rx="6"/>
+        </g>
+        <g font-family="Inter, Arial" font-size="12" font-weight="700" fill="#7C91A8">
+          <text x="36" y="44">Ch. 101</text><text x="166" y="44">Ch. 102</text><text x="296" y="44">Ch. 103</text><text x="426" y="44">Ch. 104</text>
+          <text x="36" y="390">Ch. 105</text><text x="166" y="390">Ch. 106</text><text x="296" y="390">Ch. 107</text><text x="426" y="390" fill="#377DBD">Poste de soins</text>
+        </g>
+        <rect x="440" y="300" width="70" height="40" rx="6" fill="#DDEBF8" stroke="#377DBD"/>
+        <g fill="#377DBD"><circle cx="85" cy="215" r="5"/><circle cx="215" cy="215" r="5"/><circle cx="345" cy="215" r="5"/><circle cx="475" cy="215" r="5"/></g>
+        <rect x="294" y="22" width="114" height="156" fill="#F0634A" opacity=".08" class="hwash"/>
+        <circle class="pulse" cx="345" cy="100" r="12" fill="#F0634A"/>
+        <circle class="pulse p2" cx="345" cy="100" r="12" fill="#F0634A"/>
+        <circle cx="345" cy="100" r="7" fill="#F0634A"/>
+        <path class="flow" d="M345 100 L345 215 L475 215 L475 300" fill="none" stroke="#F0634A" stroke-width="3" stroke-linecap="round"/>
+        <circle class="okring" cx="345" cy="116" r="20" fill="none" stroke="#17A074" stroke-width="3"/>
+        <g class="nurse"><circle r="11" fill="#102E52"/><path d="M-4 0h8M0-4v8" stroke="#fff" stroke-width="2.4" stroke-linecap="round"/></g>
+      </svg>
+      <figcaption class="plan__notif"><span class="t">Il y a 2 s</span><strong>Appel malade · Ch. 103</strong><span>Acheminé vers l'aide-soignante du secteur</span></figcaption>
+      <span class="tag-demo plan__tag">Illustration</span>
+    </figure>
+  </div>
+  <a class="scrollhint" href="#visite" aria-label="Découvrir la visite guidée"><span>Faites défiler : la visite commence</span><svg><use href="#i-down"/></svg></a>
+</section>
+
+<!-- ============ CHIFFRES ============ -->
+<section class="stats" aria-label="LynX en chiffres">
+  <div class="wrap">
+    <div class="stats__grid rv">
+      <div class="stat"><b><span data-count="18">18</span></b><span>intégrateurs LynX® référencés par l'éditeur</span></div>
+      <div class="stat"><b><span data-count="9">9</span> pays</b><span>où le réseau d'intégrateurs est présent</span></div>
+      <div class="stat"><b>+<span data-count="6">6</span> mois</b><span>d'autonomie des bracelets anti-fugue</span></div>
+      <div class="stat"><b>Classe IIb</b><span>certification MDR de LynX® Med Flow*</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ VISITE GUIDÉE (SCROLLYTELLING) ============ -->
+<section class="scrolly" id="visite" aria-label="Visite guidée d'un centre de soins équipé LynX">
+  <div class="scrolly__sticky">
+    <div class="wrap scrolly__grid">
+
+      <div class="scrolly__txt">
+        <p class="eyebrow">Visite guidée · faites défiler</p>
+        <div class="story" aria-live="polite">
+          <article class="beat is-on" data-beat="0">
+            <span class="beat__n">01</span>
+            <h2>Un centre de soins entièrement connecté</h2>
+            <p>Chambres, couloirs, poste de soins, local technique : des nœuds LynX® discrets relient chaque bouton, chaque voyant, chaque bracelet et chaque équipement à un serveur d'alarmes redondant.</p>
+          </article>
+          <article class="beat" data-beat="1">
+            <span class="beat__n">02</span>
+            <h2>Le patient appelle</h2>
+            <p>Chambre 1.03 : le patient appuie sur son bouton d'appel sans fil. Le signal part en Wi-Fi ; si le Wi-Fi tombe, le Bluetooth prend le relais. Aucun appel n'est perdu.</p>
+          </article>
+          <article class="beat" data-beat="2">
+            <span class="beat__n">03</span>
+            <h2>La lumière s'allume</h2>
+            <p>Le voyant de porte passe au rouge et l'état de la chambre se colore : de loin, dans le couloir, l'équipe sait où un patient attend.</p>
+          </article>
+          <article class="beat" data-beat="3">
+            <span class="beat__n">04</span>
+            <h2>L'alerte trouve le bon soignant</h2>
+            <p>Le serveur analyse l'alarme : type, urgence, soignant disponible. Elle part directement sur le bon smartphone, avec escalade automatique si personne ne la prend. Les autres ne sont pas dérangés : moins de fatigue d'alarmes.</p>
+          </article>
+          <article class="beat" data-beat="4">
+            <span class="beat__n">05</span>
+            <h2>Le chemin s'éclaire</h2>
+            <p>La soignante est localisée en temps réel. L'éclairage du couloir la guide jusqu'à la bonne porte, du poste de soins au 1<sup>er</sup> étage.</p>
+          </article>
+          <article class="beat" data-beat="5">
+            <span class="beat__n">06</span>
+            <h2>Le matériel se retrouve en un clic</h2>
+            <p>Pompe à perfusion, fauteuil roulant, lève-personne : chaque équipement tagué apparaît sur le plan. Fini les recherches d'étage en étage et les rachats inutiles.</p>
+          </article>
+          <article class="beat" data-beat="6">
+            <span class="beat__n">07</span>
+            <h2>Unité protégée : la liberté sous surveillance</h2>
+            <p>Au 2<sup>e</sup> étage, un résident désorienté s'approche de la sortie. Sa zone de vie personnalisée est franchie : la porte se verrouille et l'équipe est prévenue. Le reste du temps, il circule librement.</p>
+          </article>
+          <article class="beat" data-beat="7">
+            <span class="beat__n">08</span>
+            <h2>Prise en charge confirmée</h2>
+            <p>La présence de la soignante est détectée dans la chambre : le voyant passe au vert, l'appel est acquitté et tracé. Le calme revient, l'équipe garde la maîtrise.</p>
+          </article>
+        </div>
+        <div class="dots" role="tablist" aria-label="Étapes de la visite"></div>
+        <!-- notification smartphone -->
+        <div class="phone" aria-hidden="true">
+          <div class="phone__notch"></div>
+          <div class="phone__app"><svg><use href="#i-bell"/></svg> LynX</div>
+          <div class="phone__msg">
+            <strong class="phone__title">Système opérationnel</strong>
+            <span class="phone__sub">Tous les nœuds sont connectés</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="stage" data-step="0">
+        <div class="stage__card">
+          <svg class="bld" viewBox="0 0 820 640" role="img" aria-label="Coupe d'un centre de soins de trois niveaux équipé LynX">
+            <defs>
+              <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#EAF3FC"/><stop offset="1" stop-color="#F7FAFD"/></linearGradient>
+              <filter id="glow" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="4" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+            </defs>
+            <rect width="820" height="640" fill="url(#sky)"/>
+            <!-- sol & structure -->
+            <rect x="0" y="596" width="820" height="44" fill="#DCE6F0"/>
+            <rect x="56" y="64" width="728" height="22" rx="4" fill="#102E52"/>
+            <rect x="70" y="86" width="700" height="510" fill="#fff" stroke="#102E52" stroke-width="4"/>
+            <rect x="66" y="250" width="708" height="8" fill="#102E52"/>
+            <rect x="66" y="418" width="708" height="8" fill="#102E52"/>
+            <!-- couloirs -->
+            <rect class="corr" x="72" y="198" width="598" height="52" fill="#EEF4FA"/>
+            <rect class="corr" x="72" y="366" width="598" height="52" fill="#EEF4FA"/>
+            <rect class="corr" x="72" y="534" width="598" height="52" fill="#EEF4FA"/>
+            <!-- gaine ascenseur -->
+            <rect x="670" y="88" width="98" height="506" fill="#F1F5FA"/>
+            <path d="M670 88V594" stroke="#102E52" stroke-width="3"/>
+            <path d="M719 96V586" stroke="#C9D8E8" stroke-width="2" stroke-dasharray="4 6"/>
+            <g font-family="Inter, Arial" font-size="11" font-weight="700" fill="#8DA2B8" text-anchor="middle">
+              <text x="719" y="112">ASCENSEUR</text>
+            </g>
+            <!-- murs & portes : niveau 2 (T=90) / 1 (T=258) / RDC (T=426) -->
+            <g stroke="#102E52" stroke-width="3" fill="none">
+              <path d="M220 90V198M370 90V198M520 90V198M72 198H170M200 198H320M350 198H470M500 198H620M650 198H670"/>
+              <path d="M220 258V366M370 258V366M520 258V366M72 366H170M200 366H320M350 366H470M500 366H620M650 366H670"/>
+              <path d="M220 426V534M370 426V534M520 426V534M72 534H170M200 534H320M350 534H470M500 534H620M650 534H670"/>
+            </g>
+            <!-- teinte de chambre 1.03 -->
+            <rect class="wash" x="372" y="260" width="146" height="104" fill="#F0634A" opacity="0"/>
+            <!-- mobilier : lits -->
+            <g fill="#E3ECF6" stroke="#B9CDE2" stroke-width="1.5">
+              <rect x="88" y="160" width="64" height="22" rx="5"/><rect x="238" y="160" width="64" height="22" rx="5"/><rect x="388" y="160" width="64" height="22" rx="5"/>
+              <rect x="88" y="328" width="64" height="22" rx="5"/><rect x="238" y="328" width="64" height="22" rx="5"/><rect x="388" y="328" width="64" height="22" rx="5"/><rect x="538" y="328" width="64" height="22" rx="5"/>
+            </g>
+            <g fill="#F6C9A8"><circle cx="100" cy="166" r="6"/><circle cx="250" cy="166" r="6"/><circle cx="550" cy="334" r="6"/><circle cx="100" cy="334" r="6"/><circle cx="250" cy="334" r="6"/></g>
+            <circle cx="400" cy="334" r="7" fill="#F6C9A8" stroke="#F0634A" stroke-width="0" class="patient"/>
+            <!-- espace de vie N2 -->
+            <g fill="#E3ECF6" stroke="#B9CDE2" stroke-width="1.5"><rect x="545" y="150" width="90" height="30" rx="8"/><circle cx="560" cy="130" r="9"/><circle cx="620" cy="130" r="9"/></g>
+            <!-- RDC : accueil, soins, serveur, poste -->
+            <g fill="#E3ECF6" stroke="#B9CDE2" stroke-width="1.5">
+              <rect x="90" y="490" width="100" height="26" rx="6"/>
+              <rect x="240" y="470" width="40" height="46" rx="4"/><rect x="290" y="470" width="40" height="46" rx="4"/>
+              <rect x="540" y="486" width="110" height="30" rx="6"/>
+            </g>
+            <g class="server">
+              <rect x="410" y="448" width="64" height="72" rx="6" fill="#102E52"/>
+              <g fill="#8FC0EC"><rect x="420" y="460" width="44" height="6" rx="2"/><rect x="420" y="474" width="44" height="6" rx="2"/><rect x="420" y="488" width="44" height="6" rx="2"/><rect x="420" y="502" width="44" height="6" rx="2"/></g>
+              <circle class="server__led" cx="466" cy="455" r="3" fill="#17A074"/>
+            </g>
+            <rect x="556" y="474" width="34" height="14" rx="2" fill="#377DBD"/>
+            <!-- étiquettes de pièces -->
+            <g font-family="Inter, Arial" font-size="12" font-weight="700" fill="#7C91A8">
+              <text x="84" y="110">Ch. 2.01</text><text x="234" y="110">Ch. 2.02</text><text x="384" y="110">Ch. 2.03</text><text x="534" y="110">Espace de vie</text>
+              <text x="84" y="278">Ch. 1.01</text><text x="234" y="278">Ch. 1.02</text><text x="384" y="278" class="lbl103">Ch. 1.03</text><text x="534" y="278">Ch. 1.04</text>
+              <text x="84" y="446">Accueil</text><text x="234" y="446">Salle de soins</text><text x="384" y="446">Local technique</text><text x="534" y="446" fill="#377DBD">Poste de soins</text>
+            </g>
+            <!-- niveaux -->
+            <g font-family="Raleway, Arial" font-size="12" font-weight="800" fill="#fff">
+              <rect x="20" y="130" width="34" height="34" rx="8" fill="#102E52"/><text x="37" y="152" text-anchor="middle">2</text>
+              <rect x="20" y="298" width="34" height="34" rx="8" fill="#102E52"/><text x="37" y="320" text-anchor="middle">1</text>
+              <rect x="20" y="466" width="34" height="34" rx="8" fill="#102E52"/><text x="37" y="488" text-anchor="middle">0</text>
+            </g>
+            <!-- nœuds LynX (plafond) -->
+            <g class="nodes" fill="#377DBD">
+              <rect x="140" y="92" width="14" height="6" rx="2"/><rect x="290" y="92" width="14" height="6" rx="2"/><rect x="440" y="92" width="14" height="6" rx="2"/><rect x="590" y="92" width="14" height="6" rx="2"/>
+              <rect x="140" y="260" width="14" height="6" rx="2"/><rect x="290" y="260" width="14" height="6" rx="2"/><rect x="440" y="260" width="14" height="6" rx="2"/><rect x="590" y="260" width="14" height="6" rx="2"/>
+              <rect x="140" y="428" width="14" height="6" rx="2"/><rect x="290" y="428" width="14" height="6" rx="2"/><rect x="440" y="428" width="14" height="6" rx="2"/><rect x="590" y="428" width="14" height="6" rx="2"/>
+            </g>
+            <!-- LED de guidage (couloirs) -->
+            <g class="leds" id="leds1"></g>
+            <g class="leds" id="leds2"></g>
+            <!-- voyants de porte -->
+            <g class="doorlights">
+              <rect x="174" y="190" width="22" height="6" rx="3"/><rect x="324" y="190" width="22" height="6" rx="3"/><rect x="474" y="190" width="22" height="6" rx="3"/><rect x="624" y="190" width="22" height="6" rx="3"/>
+              <rect x="174" y="358" width="22" height="6" rx="3"/><rect x="324" y="358" width="22" height="6" rx="3"/><rect class="dl103" x="474" y="358" width="22" height="6" rx="3"/><rect x="624" y="358" width="22" height="6" rx="3"/>
+            </g>
+            <!-- bouton d'appel 1.03 -->
+            <g class="callbtn">
+              <circle class="ring r1" cx="466" cy="320" r="10" fill="none" stroke="#F0634A" stroke-width="3"/>
+              <circle class="ring r2" cx="466" cy="320" r="10" fill="none" stroke="#F0634A" stroke-width="3"/>
+              <circle class="core" cx="466" cy="320" r="6" fill="#9FB3C8"/>
+            </g>
+            <!-- signal radio -> serveur -> poste -->
+            <path class="sig" d="M466 320 V292 M447 266 V 448" fill="none" stroke="#F0634A" stroke-width="3" stroke-linecap="round"/>
+            <path class="sig sig2" d="M474 484 H556" fill="none" stroke="#F0634A" stroke-width="3" stroke-linecap="round"/>
+            <!-- équipements tagués -->
+            <g class="assets" font-family="Inter, Arial" font-size="11" font-weight="700">
+              <g transform="translate(180 345)"><circle r="9" fill="#F2A416"/><circle r="16" fill="none" stroke="#F2A416" stroke-width="2" class="aring"/><rect x="14" y="-26" width="112" height="22" rx="6" fill="#fff" stroke="#F2A416"/><text x="22" y="-11" fill="#8A5A06">Pompe à perfusion</text></g>
+              <g transform="translate(160 560)"><circle r="9" fill="#F2A416"/><circle r="16" fill="none" stroke="#F2A416" stroke-width="2" class="aring"/><rect x="14" y="-26" width="104" height="22" rx="6" fill="#fff" stroke="#F2A416"/><text x="22" y="-11" fill="#8A5A06">Fauteuil roulant</text></g>
+              <g transform="translate(330 224)"><circle r="9" fill="#F2A416"/><circle r="16" fill="none" stroke="#F2A416" stroke-width="2" class="aring"/><rect x="14" y="-26" width="96" height="22" rx="6" fill="#fff" stroke="#F2A416"/><text x="22" y="-11" fill="#8A5A06">Lève-personne</text></g>
+            </g>
+            <!-- anti-fugue N2 -->
+            <g class="fugue">
+              <path d="M626 200 V248" stroke="#17A074" stroke-width="3" stroke-dasharray="5 5" class="zoneline"/>
+              <text x="560" y="244" font-family="Inter, Arial" font-size="10" font-weight="700" fill="#17A074" class="zonetxt">zone de vie</text>
+              <g class="exitdoor"><rect x="664" y="200" width="10" height="48" rx="2" fill="#17A074"/></g>
+              <g class="lockicon" transform="translate(690 206)"><rect x="-2" y="8" width="26" height="20" rx="4" fill="#F0634A"/><path d="M5 8V3a6 6 0 0 1 12 0v5" stroke="#F0634A" stroke-width="3" fill="none"/></g>
+            </g>
+            <g class="resident" transform="translate(300 224)"><circle r="10" fill="#17A074"/><circle r="3.5" cy="-1" fill="#fff"/></g>
+            <!-- soignante -->
+            <path id="nursePath" d="M600 560 L719 560 L719 392 L485 392 L485 340" fill="none" stroke="none"/>
+            <path class="trail" d="M600 560 L719 560 L719 392 L485 392" fill="none" stroke="#377DBD" stroke-width="3" stroke-dasharray="2 8" stroke-linecap="round"/>
+            <g class="nurse2" transform="translate(600 560)">
+              <circle r="18" fill="#377DBD" opacity=".18" class="nhalo"/>
+              <circle r="12" fill="#102E52"/><path d="M-5 0h10M0-5v10" stroke="#fff" stroke-width="2.6" stroke-linecap="round"/>
+            </g>
+            <circle class="okring2" cx="470" cy="320" r="34" fill="none" stroke="#17A074" stroke-width="3"/>
+          </svg>
+
+          <span class="tag-demo stage__tag">Illustration · scénario type</span>
+          <ul class="legend stage__legend">
+            <li><i style="background:#102E52"></i>Soignant</li>
+            <li><i style="background:#17A074"></i>Résident</li>
+            <li><i style="background:#F2A416"></i>Équipement</li>
+            <li><i style="background:#377DBD"></i>Nœud LynX®</li>
+          </ul>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ============ PROBLÈME ============ -->
+<section class="section section--tint" id="enjeux">
+  <div class="wrap">
+    <div class="head head--center rv">
+      <p class="eyebrow">Vos enjeux</p>
+      <h2>Ce que vivent vos équipes aujourd'hui</h2>
+      <p class="lead">Les systèmes d'appel et d'alarme vieillissants pèsent sur les soignants, sur la sécurité des patients et sur votre budget de maintenance.</p>
+    </div>
+    <div class="grid-3">
+      <article class="card rv"><div class="icon-box alert"><svg><use href="#i-bell"/></svg></div><h3>La fatigue d'alarmes</h3><p>Des sonneries partout, pour tout le monde. À force d'être sollicitées, les équipes saturent et l'alarme importante se noie dans le bruit.</p></article>
+      <article class="card rv" style="--d:.1s"><div class="icon-box alert"><svg><use href="#i-tools"/></svg></div><h3>Un système en fin de vie</h3><p>Le fournisseur ne livre plus de pièces de rechange. Un système d'appel qui ne peut plus être maintenu est un risque que l'établissement ne peut pas se permettre.</p></article>
+      <article class="card rv" style="--d:.2s"><div class="icon-box alert"><svg><use href="#i-layers"/></svg></div><h3>Des outils en silos</h3><p>Téléphonie, appel malade, localisation, éclairage : chacun son fournisseur, son interface, ses pannes. Rien ne se parle.</p></article>
+    </div>
+    <p class="pivot rv">LynX® Connect relie tout, sur une seule plateforme</p>
+  </div>
+</section>
+
+<!-- ============ SOLUTION (ONGLETS) ============ -->
+<section class="section" id="solution">
+  <div class="wrap">
+    <div class="head rv">
+      <p class="eyebrow">L'écosystème LynX®</p>
+      <h2>Une plateforme modulaire, déployée à votre rythme</h2>
+      <p class="lead">Commencez par l'appel malade, ajoutez la localisation ou l'anti-fugue quand vous le souhaitez : tous les modules partagent la même infrastructure.</p>
+    </div>
+
+    <div class="tabs rv" role="tablist" aria-label="Modules LynX">
+      <button class="tab" role="tab" aria-selected="true" aria-controls="p-appel" id="t-appel"><svg><use href="#i-bell"/></svg>Appel malade</button>
+      <button class="tab" role="tab" aria-selected="false" aria-controls="p-alarme" id="t-alarme" tabindex="-1"><svg><use href="#i-route"/></svg>Gestion des alarmes</button>
+      <button class="tab" role="tab" aria-selected="false" aria-controls="p-loc" id="t-loc" tabindex="-1"><svg><use href="#i-pin"/></svg>Localisation temps réel</button>
+      <button class="tab" role="tab" aria-selected="false" aria-controls="p-light" id="t-light" tabindex="-1"><svg><use href="#i-bulb"/></svg>Éclairage intelligent</button>
+      <button class="tab" role="tab" aria-selected="false" aria-controls="p-aggr" id="t-aggr" tabindex="-1"><svg><use href="#i-alert"/></svg>Alerte agression</button>
+      <button class="tab" role="tab" aria-selected="false" aria-controls="p-fugue" id="t-fugue" tabindex="-1"><svg><use href="#i-lock"/></svg>Anti-fugue</button>
+      <button class="tab" role="tab" aria-selected="false" aria-controls="p-indus" id="t-indus" tabindex="-1"><svg><use href="#i-factory"/></svg>Industrie &amp; sites sensibles</button>
+    </div>
+
+    <div class="panel is-on" role="tabpanel" id="p-appel" aria-labelledby="t-appel">
+      <div>
+        <h3>Appel malade</h3>
+        <p class="sub">Un système d'appel infirmier fiable qui permet au patient de joindre instantanément le soignant.</p>
+        <ul class="ticks">
+          <li>Architecture <b>entièrement redondante</b> : la communication ne tombe jamais</li>
+          <li>Boutons d'appel <b>filaires ou sans fil</b> (Wi-Fi, secours Bluetooth)</li>
+          <li>Le patient emporte son bouton : l'appel est <b>localisé</b> là où il se trouve</li>
+          <li><b>Plateforme ouverte</b>, intégrable aux systèmes tiers</li>
+        </ul>
+      </div>
+      <div class="mock">
+        <div class="mock__top"><b>Chambre 1.03 · historique de l'appel</b><span class="pill ok">Acquitté</span></div>
+        <ol class="steps">
+          <li class="alert"><span>Appel déclenché, bouton sans fil</span><time>14:02:11</time></li>
+          <li><span>Voyant de porte allumé</span><time>14:02:11</time></li>
+          <li><span>Acheminé à l'aide-soignante du secteur</span><time>14:02:12</time></li>
+          <li><span>Pris en charge sur smartphone</span><time>14:02:25</time></li>
+          <li class="ok"><span>Présence détectée en chambre</span><time>14:02:58</time></li>
+        </ol>
+        <p class="mock__note"><span class="tag-demo">Illustration</span> Chaque étape est horodatée et tracée.</p>
+      </div>
+    </div>
+
+    <div class="panel" role="tabpanel" id="p-alarme" aria-labelledby="t-alarme" hidden>
+      <div>
+        <h3>Gestion &amp; distribution des alarmes</h3>
+        <p class="sub">La centrale collecte, interprète et distribue chaque alarme au bon soignant, en temps réel.</p>
+        <ul class="ticks">
+          <li>Analyse de chaque alarme : <b>nature, urgence, disponibilité</b></li>
+          <li><b>Filtrage et escalade</b> pour réduire la fatigue d'alarmes</li>
+          <li>Diffusion par notification, texte, son, code couleur ou message vocal</li>
+          <li>Serveur <b>local ou cloud</b>, structure redondante</li>
+        </ul>
+      </div>
+      <div class="mock">
+        <div class="mock__top"><b>Scénario d'escalade</b><span class="pill">Paramétrable</span></div>
+        <ol class="ladder">
+          <li><span class="n">1</span>Aide-soignante du secteur</li>
+          <li><span class="n">2</span>Infirmière de l'unité</li>
+          <li><span class="n">3</span>Cadre de santé de garde</li>
+        </ol>
+        <p class="mock__note"><span class="tag-demo">Exemple</span> Délais, niveaux et destinataires sont définis avec vos équipes.</p>
+      </div>
+    </div>
+
+    <div class="panel" role="tabpanel" id="p-loc" aria-labelledby="t-loc" hidden>
+      <div>
+        <h3>Localisation temps réel (RTLS)</h3>
+        <p class="sub">Suivez personnel, patients et matériel en temps réel, pour plus d'efficacité, de sécurité et de coordination.</p>
+        <ul class="ticks">
+          <li><b>Personnes et équipements</b>, en temps réel</li>
+          <li>Recherche mobile, depuis le smartphone du soignant</li>
+          <li><b>Connectée au serveur d'alarmes</b> : chaque alerte est localisée</li>
+          <li>Selon l'éditeur, environ <b>2 % du matériel</b> se perd chaque année dans les organisations : moins de pertes, moins de rachats</li>
+        </ul>
+      </div>
+      <div class="mock">
+        <div class="mock__top"><b>Plan · 1er étage</b><span class="pill">Temps réel</span></div>
+        <svg viewBox="0 0 400 220" aria-hidden="true">
+          <rect x="4" y="4" width="392" height="212" rx="10" fill="#fff" stroke="#D5E3F1"/>
+          <rect x="4" y="96" width="392" height="34" fill="#EEF4FA"/>
+          <path d="M100 4V96M200 4V96M300 4V96M100 130V216M200 130V216M300 130V216" stroke="#D5E3F1" stroke-width="2"/>
+          <g class="blink-dots">
+            <circle cx="60" cy="50" r="7" fill="#17A074"/><circle cx="250" cy="170" r="7" fill="#17A074"/>
+            <circle cx="160" cy="113" r="7" fill="#102E52"/><circle cx="330" cy="113" r="7" fill="#102E52"/>
+            <circle cx="345" cy="60" r="7" fill="#F2A416"/><circle cx="55" cy="175" r="7" fill="#F2A416"/>
+          </g>
+          <rect x="250" y="30" width="128" height="22" rx="6" fill="#FDF2DC" stroke="#F2A416"/>
+          <text x="258" y="45" font-family="Inter, Arial" font-size="11" font-weight="700" fill="#8A5A06">Pompe #2 · Ch. 1.04</text>
+        </svg>
+        <ul class="legend"><li><i style="background:#102E52"></i>Personnel</li><li><i style="background:#17A074"></i>Patients</li><li><i style="background:#F2A416"></i>Matériel</li></ul>
+      </div>
+    </div>
+
+    <div class="panel" role="tabpanel" id="p-light" aria-labelledby="t-light" hidden>
+      <div>
+        <h3>Éclairage intelligent</h3>
+        <p class="sub">Un éclairage qui réagit au temps, à l'activité et à la présence : apaisant, économe et utile au soin.</p>
+        <ul class="ticks">
+          <li><b>Guidage lumineux</b> dynamique jusqu'à la bonne chambre</li>
+          <li><b>État de la chambre</b> visualisé par code couleur</li>
+          <li>Éclairage d'ambiance personnalisable</li>
+          <li>Bascule instantanée en <b>mode urgence et évacuation</b></li>
+        </ul>
+      </div>
+      <div class="mock">
+        <div class="mock__top"><b>Couloir · guidage vers Ch. 1.03</b><span class="pill">Actif</span></div>
+        <svg viewBox="0 0 400 160" aria-hidden="true">
+          <rect x="4" y="4" width="392" height="152" rx="10" fill="#0F2238"/>
+          <g fill="#2a3f58"><rect x="30" y="20" width="60" height="70" rx="4"/><rect x="130" y="20" width="60" height="70" rx="4"/><rect x="230" y="20" width="60" height="70" rx="4"/><rect x="330" y="20" width="50" height="70" rx="4"/></g>
+          <rect x="232" y="14" width="56" height="5" rx="2" fill="#F0634A" filter="url(#glow)"/>
+          <g class="chase">
+            <circle cx="40" cy="128" r="6"/><circle cx="80" cy="128" r="6"/><circle cx="120" cy="128" r="6"/><circle cx="160" cy="128" r="6"/><circle cx="200" cy="128" r="6"/><circle cx="240" cy="128" r="6"/>
+          </g>
+          <path d="M262 128l-10-7v14z" fill="#8FC0EC"/>
+        </svg>
+        <p class="mock__note"><span class="tag-demo">Illustration</span> Les points lumineux indiquent le chemin au soignant.</p>
+      </div>
+    </div>
+
+    <div class="panel" role="tabpanel" id="p-aggr" aria-labelledby="t-aggr" hidden>
+      <div>
+        <h3>Alerte agression</h3>
+        <p class="sub">Une alerte discrète et immédiate en cas d'agression ou d'agitation, pour agir vite et éviter l'escalade.</p>
+        <ul class="ticks">
+          <li>Déclenchement <b>discret</b>, sans alerter l'agresseur</li>
+          <li>Alerte <b>localisée</b> grâce au RTLS</li>
+          <li>Les collègues les plus proches sont prévenus en priorité</li>
+          <li>Adapté aux urgences, à la psychiatrie et aux accueils sensibles</li>
+        </ul>
+      </div>
+      <div class="mock">
+        <div class="mock__top"><b>Alerte agression</b><span class="pill alert">Priorité haute</span></div>
+        <ol class="steps">
+          <li class="alert"><span>Bouton discret activé · Accueil RDC</span><time>22:41:03</time></li>
+          <li><span>Position transmise aux collègues proches</span><time>22:41:04</time></li>
+          <li class="ok"><span>Renfort sur place</span><time>22:41:52</time></li>
+        </ol>
+        <p class="mock__note"><span class="tag-demo">Illustration</span> Scénario type, paramétré selon votre organisation.</p>
+      </div>
+    </div>
+
+    <div class="panel" role="tabpanel" id="p-fugue" aria-labelledby="t-fugue" hidden>
+      <div>
+        <h3>Anti-fugue &amp; détection d'errance</h3>
+        <p class="sub">Une politique de portes ouvertes en toute sécurité : des zones de vie personnalisées plutôt qu'une unité fermée.</p>
+        <ul class="ticks">
+          <li><b>Bracelet confortable</b>, plus de 6 mois d'autonomie</li>
+          <li>Alerte dès qu'une <b>zone à risque</b> est approchée</li>
+          <li><b>Ouverture et verrouillage intelligents</b> des portes, selon les droits de chacun</li>
+          <li>Le bracelet sert aussi de <b>clé de chambre</b> personnelle : intimité préservée</li>
+        </ul>
+      </div>
+      <div class="mock">
+        <div class="mock__top"><b>Unité protégée · 2e étage</b><span class="pill ok">Zones actives</span></div>
+        <svg viewBox="0 0 400 180" aria-hidden="true">
+          <rect x="4" y="4" width="392" height="172" rx="10" fill="#fff" stroke="#D5E3F1"/>
+          <rect x="20" y="20" width="290" height="140" rx="12" fill="#E1F5EE" stroke="#17A074" stroke-dasharray="6 6" stroke-width="2"/>
+          <text x="32" y="42" font-family="Inter, Arial" font-size="12" font-weight="700" fill="#17A074">Zone de vie de M. D.</text>
+          <rect x="340" y="60" width="14" height="70" rx="3" fill="#F0634A"/>
+          <text x="318" y="150" font-family="Inter, Arial" font-size="11" font-weight="700" fill="#F0634A">Sortie</text>
+          <circle class="wander" cx="150" cy="95" r="10" fill="#17A074"/>
+        </svg>
+        <div class="kpis"><div class="kpi"><b>+6 mois</b><span>d'autonomie</span></div><div class="kpi"><b>Temps réel</b><span>localisation</span></div><div class="kpi"><b>Auto</b><span>portes</span></div></div>
+      </div>
+    </div>
+
+    <div class="panel" role="tabpanel" id="p-indus" aria-labelledby="t-indus" hidden>
+      <div>
+        <h3>Au-delà du soin : industrie &amp; sites sensibles</h3>
+        <p class="sub">La même technologie sécurise les sites de production, les entrepôts, les bureaux et les services publics.</p>
+        <ul class="ticks">
+          <li>Alertes de sécurité en <b>temps réel</b></li>
+          <li>Suivi du personnel et protection des travailleurs isolés</li>
+          <li>Visibilité sur les processus et les flux</li>
+          <li>Références LynX® : sites industriels, bureaux et police en Belgique</li>
+        </ul>
+      </div>
+      <div class="mock">
+        <div class="mock__top"><b>Site de production</b><span class="pill amber">Zone à risque</span></div>
+        <ol class="steps">
+          <li class="alert"><span>Alerte travailleur · Zone quais</span><time>06:18:40</time></li>
+          <li><span>Localisation transmise au responsable</span><time>06:18:41</time></li>
+          <li class="ok"><span>Intervention confirmée</span><time>06:20:05</time></li>
+        </ol>
+        <p class="mock__note"><span class="tag-demo">Illustration</span> Scénario type.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ BÉNÉFICES ============ -->
+<section class="section section--tint" id="benefices">
+  <div class="wrap">
+    <div class="head head--center rv">
+      <p class="eyebrow">Bénéfices</p>
+      <h2>Ce que LynX® change, pour chacun</h2>
+      <p class="lead">Choisissez votre point de vue.</p>
+    </div>
+    <div style="text-align:center" class="rv">
+      <div class="seg" role="tablist" aria-label="Bénéfices par profil">
+        <button role="tab" aria-selected="true" data-b="dir">Direction</button>
+        <button role="tab" aria-selected="false" data-b="soin">Soignants</button>
+        <button role="tab" aria-selected="false" data-b="dsi">DSI &amp; technique</button>
+        <button role="tab" aria-selected="false" data-b="res">Patients &amp; familles</button>
+      </div>
+    </div>
+    <div class="bgrid is-on" data-bp="dir">
+      <article class="bcard"><div class="icon-box"><svg><use href="#i-clock"/></svg></div><h3>Un investissement durable</h3><p>Un matériel piloté par logiciel, conçu par l'éditeur pour ne jamais devenir obsolète (« never end-of-life »).</p></article>
+      <article class="bcard"><div class="icon-box"><svg><use href="#i-layers"/></svg></div><h3>Une migration sans rupture</h3><p>Déploiement unité par unité, avec réemploi des composants existants pendant la transition.</p></article>
+      <article class="bcard"><div class="icon-box"><svg><use href="#i-shield"/></svg></div><h3>Une sécurité certifiée</h3><p>LynX® Med Flow est certifié dispositif médical MDR classe IIb, après évaluation par un organisme notifié.</p></article>
+      <article class="bcard"><div class="icon-box"><svg><use href="#i-building"/></svg></div><h3>Une seule plateforme</h3><p>Appel, alarmes, localisation, éclairage : un écosystème au lieu de quatre fournisseurs.</p></article>
+      <article class="bcard"><div class="icon-box"><svg><use href="#i-users"/></svg></div><h3>Un interlocuteur unique</h3><p>Opéra Solution pilote le projet de l'audit à la maintenance, avec le socle télécom.</p></article>
+      <article class="bcard"><div class="icon-box"><svg><use href="#i-heart"/></svg></div><h3>Une attractivité renforcée</h3><p>Des équipes moins sous pression, des résidents plus libres : un argument fort auprès des familles et des recrues.</p></article>
+    </div>
+    <div class="bgrid" data-bp="soin" hidden>
+      <article class="bcard"><div class="icon-box"><svg><use href="#i-bell"/></svg></div><h3>Moins d'alarmes inutiles</h3><p>Filtrage et escalade : seules les alarmes pertinentes arrivent à la bonne personne.</p></article>
+      <article class="bcard"><div class="icon-box"><svg><use href="#i-pin"/></svg></div><h3>Savoir où aller</h3><p>Chaque appel est localisé, même si le patient a emporté son bouton.</p></article>
+      <article class="bcard"><div class="icon-box"><svg><use href="#i-bulb"/></svg></div><h3>Guidé par la lumière</h3><p>Voyants de porte et guidage lumineux : on voit de loin où l'on est attendu.</p></article>
+      <article class="bcard"><div class="icon-box"><svg><use href="#i-map"/></svg></div><h3>Le matériel trouvé tout de suite</h3><p>Plus de tours d'étage pour chercher une pompe ou un fauteuil.</p></article>
+      <article class="bcard"><div class="icon-box"><svg><use href="#i-alert"/></svg></div><h3>Protégé face à l'agression</h3><p>Une alerte discrète, et les collègues les plus proches arrivent.</p></article>
+      <article class="bcard"><div class="icon-box"><svg><use href="#i-heart"/></svg></div><h3>Plus de temps pour soigner</h3><p>Moins de stress lié aux alarmes, des flux simplifiés : du temps rendu au soin.</p></article>
+    </div>
+    <div class="bgrid" data-bp="dsi" hidden>
+      <article class="bcard"><div class="icon-box"><svg><use href="#i-plug"/></svg></div><h3>Plateforme ouverte</h3><p>Intégration avec la téléphonie, la visiophonie et les systèmes tiers via IP, webservices, OAP et ESPA(X).</p></article>
+      <article class="bcard"><div class="icon-box"><svg><use href="#i-server"/></svg></div><h3>Local ou cloud</h3><p>Serveur d'alarmes sur site ou dans le cloud, structure redondante : aucun message perdu.</p></article>
+      <article class="bcard"><div class="icon-box"><svg><use href="#i-signal"/></svg></div><h3>Hybride filaire / sans fil</h3><p>Wi-Fi, avec bascule Bluetooth automatique en cas de défaillance.</p></article>
+      <article class="bcard"><div class="icon-box"><svg><use href="#i-layers"/></svg></div><h3>Sur votre infrastructure</h3><p>LynX® s'appuie sur votre réseau Wi-Fi et LAN ; Opéra Solution audite et renforce ce socle.</p></article>
+      <article class="bcard"><div class="icon-box"><svg><use href="#i-shield"/></svg></div><h3>Qualité dispositif médical</h3><p>Éditeur certifié ISO 13485, LynX® Med Flow certifié MDR classe IIb.</p></article>
+      <article class="bcard"><div class="icon-box"><svg><use href="#i-tools"/></svg></div><h3>Évolutif</h3><p>Ajoutez des modules et des services sans changer de plateforme.</p></article>
+    </div>
+    <div class="bgrid" data-bp="res" hidden>
+      <article class="bcard"><div class="icon-box"><svg><use href="#i-bell"/></svg></div><h3>Un appel simple et entendu</h3><p>Un bouton, et le bon soignant est prévenu immédiatement.</p></article>
+      <article class="bcard"><div class="icon-box"><svg><use href="#i-route"/></svg></div><h3>La liberté de circuler</h3><p>Des zones de vie personnalisées plutôt qu'une porte fermée pour tous.</p></article>
+      <article class="bcard"><div class="icon-box"><svg><use href="#i-lock"/></svg></div><h3>L'intimité préservée</h3><p>Le bracelet ouvre sa propre chambre et empêche discrètement les erreurs de porte.</p></article>
+      <article class="bcard"><div class="icon-box"><svg><use href="#i-bulb"/></svg></div><h3>Un cadre apaisant</h3><p>Lumière d'ambiance et repères lumineux qui rassurent les personnes désorientées.</p></article>
+      <article class="bcard"><div class="icon-box"><svg><use href="#i-shield"/></svg></div><h3>Une sécurité discrète</h3><p>La technologie se fait oublier, la protection reste.</p></article>
+      <article class="bcard"><div class="icon-box"><svg><use href="#i-heart"/></svg></div><h3>Des familles rassurées</h3><p>Un établissement où chacun se sent en sécurité, soutenu et connecté.</p></article>
+    </div>
+  </div>
+</section>
+
+<!-- ============ COMMENT ÇA MARCHE ============ -->
+<section class="section section--dark" id="fonctionnement">
+  <div class="wrap">
+    <div class="head head--center rv">
+      <p class="eyebrow">Comment ça marche</p>
+      <h2>Du bouton au soignant, en quatre étapes</h2>
+    </div>
+    <div class="flowchart" style="--fp:0">
+      <div class="fstep rv"><span class="num">1</span><div class="fstep__ico"><svg><use href="#i-bell"/></svg></div><h3>Le signal</h3><p>Bouton, bracelet, application, télécommande, clip ou dispositif médical.</p></div>
+      <div class="fstep rv" style="--d:.1s"><span class="num">2</span><div class="fstep__ico"><svg><use href="#i-signal"/></svg></div><h3>Le nœud LynX®</h3><p>Reçoit le signal en Bluetooth et le localise.</p></div>
+      <div class="fstep rv" style="--d:.2s"><span class="num">3</span><div class="fstep__ico"><svg><use href="#i-server"/></svg></div><h3>Le serveur d'alarmes</h3><p>Local ou cloud, redondant. Il analyse : quoi, quelle urgence, qui est disponible ?</p></div>
+      <div class="fstep rv" style="--d:.3s"><span class="num">4</span><div class="fstep__ico"><svg><use href="#i-phone"/></svg></div><h3>Le bon soignant</h3><p>Notification, texte, son, couleur ou message vocal, avec escalade.</p></div>
+      <span class="flowdot" aria-hidden="true"></span>
+    </div>
+    <div class="protocols rv">
+      <div><h3>Ouvert par conception</h3><p>LynX® dialogue avec vos systèmes existants, y compris ceux d'autres fournisseurs.</p></div>
+      <div class="chips"><span class="chip">IP</span><span class="chip">Webservices</span><span class="chip">OAP</span><span class="chip">ESPA(X)</span><span class="chip">Téléphonie</span><span class="chip">Visiophonie</span><span class="chip">Appel infirmier tiers</span><span class="chip">Wi-Fi · LAN · Bluetooth</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ QUIZ ============ -->
+<section class="section" id="quiz">
+  <div class="wrap">
+    <div class="quiz rv">
+      <aside class="quiz__side">
+        <p class="eyebrow">Diagnostic express</p>
+        <h2>Votre besoin en 1 minute</h2>
+        <p>Quatre questions pour identifier les modules LynX® adaptés à votre établissement.</p>
+        <ul>
+          <li><svg><use href="#i-check"/></svg>Sans engagement</li>
+          <li><svg><use href="#i-check"/></svg>Recommandation immédiate</li>
+          <li><svg><use href="#i-check"/></svg>Résultat transmis à un expert si vous le souhaitez</li>
+        </ul>
+      </aside>
+      <div class="quiz__main">
+        <div class="progress" aria-hidden="true"><i></i></div>
+        <form id="quizForm" novalidate>
+          <fieldset class="qstep is-on" data-q="1">
+            <legend><h3>Quel type d'établissement ?</h3></legend>
+            <p class="hint">Un seul choix.</p>
+            <div class="opts">
+              <div class="opt"><input type="radio" name="type" id="ty1" value="ehpad"><label for="ty1"><svg><use href="#i-heart"/></svg>EHPAD / résidence seniors</label></div>
+              <div class="opt"><input type="radio" name="type" id="ty2" value="hopital"><label for="ty2"><svg><use href="#i-cross"/></svg>Hôpital / clinique</label></div>
+              <div class="opt"><input type="radio" name="type" id="ty3" value="medico"><label for="ty3"><svg><use href="#i-users"/></svg>Médico-social, handicap, psychiatrie</label></div>
+              <div class="opt"><input type="radio" name="type" id="ty4" value="industrie"><label for="ty4"><svg><use href="#i-factory"/></svg>Industrie / site sensible</label></div>
+            </div>
+          </fieldset>
+          <fieldset class="qstep" data-q="2">
+            <legend><h3>Quelles sont vos priorités ?</h3></legend>
+            <p class="hint">Plusieurs choix possibles.</p>
+            <div class="opts">
+              <div class="opt"><input type="checkbox" name="need" id="n1" value="appel"><label for="n1"><svg><use href="#i-bell"/></svg>Remplacer l'appel malade</label></div>
+              <div class="opt"><input type="checkbox" name="need" id="n2" value="alarmes"><label for="n2"><svg><use href="#i-route"/></svg>Réduire la fatigue d'alarmes</label></div>
+              <div class="opt"><input type="checkbox" name="need" id="n3" value="fugue"><label for="n3"><svg><use href="#i-lock"/></svg>Sécuriser les personnes désorientées</label></div>
+              <div class="opt"><input type="checkbox" name="need" id="n4" value="loc"><label for="n4"><svg><use href="#i-pin"/></svg>Localiser le matériel</label></div>
+              <div class="opt"><input type="checkbox" name="need" id="n5" value="aggr"><label for="n5"><svg><use href="#i-alert"/></svg>Protéger le personnel</label></div>
+              <div class="opt"><input type="checkbox" name="need" id="n6" value="light"><label for="n6"><svg><use href="#i-bulb"/></svg>Éclairage et guidage</label></div>
+            </div>
+          </fieldset>
+          <fieldset class="qstep" data-q="3">
+            <legend><h3>Quel est votre projet ?</h3></legend>
+            <p class="hint">Un seul choix.</p>
+            <div class="opts">
+              <div class="opt"><input type="radio" name="proj" id="p1" value="renov"><label for="p1"><svg><use href="#i-tools"/></svg>Remplacer un système existant</label></div>
+              <div class="opt"><input type="radio" name="proj" id="p2" value="neuf"><label for="p2"><svg><use href="#i-building"/></svg>Construction neuve</label></div>
+              <div class="opt"><input type="radio" name="proj" id="p3" value="ext"><label for="p3"><svg><use href="#i-layers"/></svg>Extension ou nouvelle unité</label></div>
+              <div class="opt"><input type="radio" name="proj" id="p4" value="explo"><label for="p4"><svg><use href="#i-info"/></svg>Je m'informe</label></div>
+            </div>
+          </fieldset>
+          <fieldset class="qstep" data-q="4">
+            <legend><h3>Quelle taille ?</h3></legend>
+            <p class="hint">Nombre de lits ou de postes concernés.</p>
+            <div class="opts">
+              <div class="opt"><input type="radio" name="size" id="s1" value="moins de 50"><label for="s1">Moins de 50</label></div>
+              <div class="opt"><input type="radio" name="size" id="s2" value="50 à 150"><label for="s2">50 à 150</label></div>
+              <div class="opt"><input type="radio" name="size" id="s3" value="plus de 150"><label for="s3">Plus de 150</label></div>
+              <div class="opt"><input type="radio" name="size" id="s4" value="multi-sites"><label for="s4">Plusieurs sites</label></div>
+            </div>
+          </fieldset>
+          <div class="result" aria-live="polite">
+            <p class="eyebrow">Notre recommandation</p>
+            <h3 class="result__title">Votre socle LynX®</h3>
+            <ul class="rlist"></ul>
+            <p class="result__approach"></p>
+            <div class="qnav"><button type="button" class="btn btn--outline btn--sm" data-restart>Recommencer</button><a class="btn btn--primary btn--sm" href="#contact" data-tocontact>Recevoir une proposition <svg><use href="#i-arrow"/></svg></a></div>
+          </div>
+          <div class="qnav qnav--steps">
+            <button type="button" class="btn btn--outline btn--sm" data-prev disabled>Précédent</button>
+            <button type="button" class="btn btn--primary btn--sm" data-next disabled>Suivant <svg><use href="#i-arrow"/></svg></button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ MÉTHODE ============ -->
+<section class="section section--tint" id="methode">
+  <div class="wrap">
+    <div class="head head--center rv">
+      <p class="eyebrow">Notre méthode</p>
+      <h2>Un déploiement sans rupture de soins</h2>
+      <p class="lead">Basculer un établissement vers un nouveau système d'appel ne se fait pas d'un coup. Nous avançons unité par unité, sans arrêt de service.</p>
+    </div>
+    <div class="timeline" style="--tl:0">
+      <div class="tl rv"><h3>Écouter &amp; préconiser</h3><p>Audit technique et financier, usages des équipes, alarmes actuelles.</p></div>
+      <div class="tl rv" style="--d:.1s"><h3>Concevoir</h3><p>Architecture, couverture radio, scénarios d'alarme et d'escalade.</p></div>
+      <div class="tl rv" style="--d:.2s"><h3>Déployer</h3><p>Unité par unité, en réutilisant l'existant pendant la transition.</p></div>
+      <div class="tl rv" style="--d:.3s"><h3>Former</h3><p>Soignants, cadres, équipes techniques : chacun prend en main son rôle.</p></div>
+      <div class="tl rv" style="--d:.4s"><h3>Garantir &amp; maintenir</h3><p>Assistance, dépannage et évolutions, avec un engagement de réactivité.</p></div>
+    </div>
+    <div class="callout rv"><svg><use href="#i-info"/></svg><p><b>Retour d'expérience européen :</b> à l'hôpital AZ Groeninge (Belgique), le fournisseur de l'ancien système ne livrait plus de pièces. La bascule vers LynX® s'est faite service par service, en récupérant les composants existants pour maintenir les zones non migrées.</p></div>
+  </div>
+</section>
+
+<!-- ============ RÉFÉRENCES ============ -->
+<section class="section" id="references">
+  <div class="wrap">
+    <div class="head rv">
+      <p class="eyebrow">Références LynX® en Europe</p>
+      <h2>Ils ont choisi LynX®</h2>
+      <p class="lead">Hôpitaux universitaires, centres de revalidation, maisons de repos, industrie : LynX® est en production chaque jour.</p>
+    </div>
+    <div class="refs">
+      <article class="ref rv"><div class="ref__head h1"><small>BELGIQUE</small><span>UZ Gent</span></div><div class="ref__body"><p>Deuxième plus grand hôpital universitaire de Belgique. Soins intensifs néonatals : appareils médicaux supervisés via l'appel malade.</p><div class="ref__tags"><span>Appel malade</span><span>Alarmes</span><span>Éclairage</span></div></div></article>
+      <article class="ref rv" style="--d:.1s"><div class="ref__head h2"><small>BELGIQUE</small><span>AZ Groeninge</span></div><div class="ref__body"><p>Modernisation de l'appel malade service par service, boutons sans fil Wi-Fi avec secours Bluetooth.</p><div class="ref__tags"><span>Appel malade</span><span>Localisation</span></div></div></article>
+      <article class="ref rv" style="--d:.2s"><div class="ref__head h3"><small>BELGIQUE</small><span>AZ Delta</span></div><div class="ref__body"><p>Un hôpital, un système de communication : LynX® relie les différents campus.</p><div class="ref__tags"><span>Alarmes</span><span>Multi-sites</span></div></div></article>
+      <article class="ref rv"><div class="ref__head h1"><small>BELGIQUE</small><span>Inkendaal</span></div><div class="ref__body"><p>Hôpital de revalidation pour enfants : une communication entre infirmières nettement plus efficace.</p><div class="ref__tags"><span>Appel malade</span><span>Alarmes</span><span>Localisation</span></div></div></article>
+      <article class="ref rv" style="--d:.1s"><div class="ref__head h2"><small>BELGIQUE</small><span>Mayerhof</span></div><div class="ref__body"><p>Maison de repos et de soins (équivalent EHPAD) : appel, alarmes, guidage et localisation.</p><div class="ref__tags"><span>EHPAD</span><span>Wayfinding</span><span>Localisation</span></div></div></article>
+      <article class="ref rv" style="--d:.2s"><div class="ref__head h4"><small>BELGIQUE</small><span>Volvo Trucks Gand</span></div><div class="ref__body"><p>Site industriel : éclairage intelligent, localisation et alarmes au service de la sécurité.</p><div class="ref__tags"><span>Industrie</span><span>Localisation</span></div></div></article>
+    </div>
+    <p class="refs__note rv"><svg><use href="#i-info"/></svg><span>Références publiées par l'éditeur Unmatched et son réseau d'intégrateurs (notamment 25-8 en Belgique). Elles illustrent la technologie LynX® ; elles n'ont pas été réalisées par Opéra Solution. Nous pouvons organiser une démonstration pour votre équipe.</span></p>
+  </div>
+</section>
+
+<!-- ============ POURQUOI OPÉRA ============ -->
+<section class="section section--tint" id="pourquoi">
+  <div class="wrap why">
+    <div>
+      <div class="head rv" style="margin-bottom:2rem">
+        <p class="eyebrow">Pourquoi Opéra Solution</p>
+        <h2>Plus qu'un installateur : un partenaire de proximité</h2>
+        <p class="lead">Opéra Solution figure parmi les intégrateurs LynX® référencés par l'éditeur. À taille humaine, souples et réactifs, nous restons en phase avec les réalités de votre établissement.</p>
+      </div>
+      <div class="pillars">
+        <div class="pillar rv"><div class="icon-box"><svg><use href="#i-chat"/></svg></div><div><h3>Écouter &amp; préconiser</h3><p>Une analyse technique et financière de votre organisation, avant toute proposition.</p></div></div>
+        <div class="pillar rv" style="--d:.1s"><div class="icon-box"><svg><use href="#i-users"/></svg></div><div><h3>Installer &amp; former</h3><p>Une équipe dédiée pendant tout le projet, investie dans la réussite de l'intégration.</p></div></div>
+        <div class="pillar rv" style="--d:.2s"><div class="icon-box"><svg><use href="#i-shield"/></svg></div><div><h3>Garantir &amp; maintenir</h3><p>Assistance et dépannage au quotidien, avec un engagement de qualité et de réactivité.</p></div></div>
+        <div class="pillar rv" style="--d:.3s"><div class="icon-box"><svg><use href="#i-pin"/></svg></div><div><h3>Un ancrage local</h3><p>Une entreprise née à Besançon en 2009, qui connaît le tissu régional.</p></div></div>
+      </div>
+    </div>
+    <aside class="stack rv" aria-label="Le socle complet fourni par Opéra Solution">
+      <h3>Un seul partenaire, du réseau au soin</h3>
+      <p>LynX® s'appuie sur votre infrastructure. Opéra Solution maîtrise toutes les couches.</p>
+      <div class="layer top"><svg><use href="#i-bell"/></svg><div>LynX® Connect<small>Appel malade · alarmes · RTLS · éclairage · anti-fugue</small></div></div>
+      <div class="layer"><svg><use href="#i-tel"/></svg><div>Téléphonie IP &amp; mobile<small>Communication des équipes</small></div></div>
+      <div class="layer"><svg><use href="#i-signal"/></svg><div>Accès internet &amp; VPN<small>Fibre, xDSL, 4G, liaisons inter-sites</small></div></div>
+      <div class="layer"><svg><use href="#i-shield"/></svg><div>Cybersécurité<small>Pare-feu cloud, protection de la messagerie</small></div></div>
+      <div class="layer"><svg><use href="#i-server"/></svg><div>Hébergement en France<small>Espaces cloud sécurisés</small></div></div>
+    </aside>
+  </div>
+</section>
+
+<!-- ============ FAQ ============ -->
+<section class="section" id="faq">
+  <div class="wrap">
+    <div class="head head--center rv"><p class="eyebrow">FAQ</p><h2>Vos questions, nos réponses</h2></div>
+    <div class="faq">
+      <details class="rv"><summary>Qu'est-ce que LynX® Connect ?</summary><p>Une plateforme matérielle et logicielle développée en Belgique par Unmatched pour la communication critique dans les hôpitaux, les maisons de repos et d'autres environnements exigeants. Elle réunit appel malade, gestion des alarmes, localisation temps réel, éclairage intelligent, alerte agression et anti-fugue.</p></details>
+      <details class="rv"><summary>Faut-il remplacer tout notre système d'appel d'un coup ?</summary><p>Non. Le déploiement se fait unité par unité. Les composants existants peuvent être conservés pour maintenir les services pas encore migrés : pas de rupture, pas de coûts inutiles, continuité des soins.</p></details>
+      <details class="rv"><summary>Que se passe-t-il si le Wi-Fi tombe en panne ?</summary><p>Les boutons d'appel sans fil basculent automatiquement en Bluetooth. L'architecture est redondante pour qu'aucun message ne soit perdu.</p></details>
+      <details class="rv"><summary>LynX® est-il compatible avec nos systèmes existants ?</summary><p>LynX® est une plateforme ouverte qui communique avec la téléphonie, la visiophonie, la localisation et l'appel infirmier, y compris d'autres fournisseurs, via IP, webservices, OAP et ESPA(X). La compatibilité exacte est validée lors de l'audit.</p></details>
+      <details class="rv"><summary>Le serveur est-il sur site ou dans le cloud ?</summary><p>Les deux options existent. Nous étudions avec vous la solution la plus adaptée à votre politique de sécurité et de continuité.</p></details>
+      <details class="rv"><summary>LynX® est-il un dispositif médical ?</summary><p>LynX® Med Flow, le logiciel qui traite et achemine les alarmes, est certifié MDR classe IIb, après une évaluation clinique et un audit du système qualité par un organisme notifié. L'éditeur Unmatched est certifié ISO 13485.</p></details>
+      <details class="rv"><summary>LynX® ne concerne-t-il que la santé ?</summary><p>Non. La localisation temps réel et les alertes de sécurité servent aussi l'industrie, la logistique, les bureaux et les services publics.</p></details>
+      <details class="rv"><summary>Combien coûte un projet ?</summary><p>Le budget dépend du périmètre : nombre de chambres, modules retenus, état du réseau existant. Nous établissons une proposition chiffrée après l'audit, sans engagement.</p></details>
+    </div>
+  </div>
+</section>
+
+<!-- ============ CONTACT ============ -->
+<section class="section contact" id="contact">
+  <div class="wrap">
+    <div class="rv">
+      <p class="eyebrow">Démonstration</p>
+      <h2>Voyez LynX® en action dans votre contexte</h2>
+      <p class="lead">En 45 minutes, nous vous montrons le parcours d'une alarme, de l'appel à la prise en charge, et nous échangeons sur vos priorités.</p>
+      <ul class="demo-list">
+        <li><svg><use href="#i-check"/></svg>Démonstration en ligne ou sur site</li>
+        <li><svg><use href="#i-check"/></svg>Premier diagnostic de votre système actuel</li>
+        <li><svg><use href="#i-check"/></svg>Feuille de route de migration, unité par unité</li>
+      </ul>
+      <div class="coords">
+        <div><svg><use href="#i-tel"/></svg><a href="tel:+33805294294">0 805 294 294</a></div>
+        <div><svg><use href="#i-pin"/></svg>32 rue Charles Nodier, 25000 Besançon</div>
+      </div>
+    </div>
+    <form class="form rv" id="contactForm" novalidate>
+      <div class="form__fields">
+        <h3>Demander une démonstration</h3>
+        <div class="row">
+          <div class="field"><label for="f-nom">Nom et prénom *</label><input id="f-nom" name="nom" required autocomplete="name"></div>
+          <div class="field"><label for="f-fonction">Fonction</label><input id="f-fonction" name="fonction" autocomplete="organization-title" placeholder="Directeur, cadre de santé, DSI…"></div>
+        </div>
+        <div class="field"><label for="f-etab">Établissement *</label><input id="f-etab" name="etablissement" required autocomplete="organization"></div>
+        <div class="row">
+          <div class="field"><label for="f-mail">E-mail professionnel *</label><input id="f-mail" name="email" type="email" required autocomplete="email"></div>
+          <div class="field"><label for="f-tel">Téléphone</label><input id="f-tel" name="telephone" type="tel" autocomplete="tel"></div>
+        </div>
+        <div class="field"><label for="f-msg">Votre projet</label><textarea id="f-msg" name="message" placeholder="Nombre de lits, système actuel, échéance…"></textarea></div>
+        <label class="consent"><input type="checkbox" required id="f-consent"> J'accepte qu'Opéra Solution utilise ces informations pour me recontacter au sujet de ma demande. *</label>
+        <button class="btn btn--primary" type="submit">Envoyer ma demande <svg><use href="#i-arrow"/></svg></button>
+      </div>
+      <div class="form__ok" role="status">
+        <svg><use href="#i-check"/></svg>
+        <h3>Merci, votre demande est prête !</h3>
+        <p class="form__okmsg">Un expert Opéra Solution vous recontacte rapidement.</p>
+      </div>
+    </form>
+  </div>
+</section>
+
+</main>
+
+<footer class="footer">
+  <div class="wrap">
+    <div>
+      <a class="brand" href="#top"><span class="brand__name">Opéra Solution</span></a>
+      <p><em>La sécurité du patient au service du soignant.</em></p>
+      <p>Intégrateur LynX® Connect : appel malade, gestion des alarmes, localisation temps réel et éclairage intelligent pour les établissements de soins.</p>
+    </div>
+    <div>
+      <h4>Solution</h4>
+      <ul><li><a href="#visite">Visite guidée</a></li><li><a href="#solution">Modules</a></li><li><a href="#benefices">Bénéfices</a></li><li><a href="#quiz">Diagnostic express</a></li></ul>
+    </div>
+    <div>
+      <h4>Contact</h4>
+      <ul><li><a href="tel:+33805294294">0 805 294 294</a></li><li>32 rue Charles Nodier, 25000 Besançon</li><li><a href="#contact">Demander une démo</a></li><li><a href="mentions-legales.html">Mentions légales</a></li></ul>
+    </div>
+    <p class="legal">* LynX® Med Flow, le logiciel de traitement et d'acheminement des alarmes, est certifié dispositif médical MDR classe IIb ; l'éditeur Unmatched est certifié ISO 13485 (source : lynxconnect.eu). LynX® est une marque d'Unmatched (Belgique). Les illustrations de ce site représentent des scénarios types et ne constituent pas des captures du produit. © <span data-year>2026</span> Opéra Solution.</p>
+  </div>
+</footer>
+
+<div class="sticky" aria-label="Actions rapides">
+  <a class="btn btn--outline" href="tel:+33805294294"><svg><use href="#i-tel"/></svg>Appeler</a>
+  <a class="btn btn--primary" href="#contact">Démo</a>
+</div>
+
+<script src="js/main.js" defer></script>
+</body>
+</html>
