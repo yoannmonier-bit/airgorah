@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="Opéra Solution">
+  <rect width="64" height="64" rx="16" fill="#102E52"/>
+  <circle cx="32" cy="32" r="12" fill="none" stroke="#fff" stroke-width="5"/>
+  <path d="M46.5 17.5a21 21 0 0 1 0 29" fill="none" stroke="#6FB1EA" stroke-width="4" stroke-linecap="round"/>
+  <path d="M52 11.5a29 29 0 0 1 0 41" fill="none" stroke="#377DBD" stroke-width="3.5" stroke-linecap="round" opacity=".85"/>
+</svg>
